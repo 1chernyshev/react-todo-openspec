@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  Пиши по-русски. Оставляй служебные заголовки OpenSpec и ключевые слова SHALL и MUST на английском.
+  В приложении на React задачи хранятся в localStorage под ключами tasks и completedTasks.
+  У задачи есть название text, категория category и срок dueDate.
