@@ -1,63 +1,65 @@
-# React To-Do List App
+# Поиск по задачам
 
-A simple and interactive To-Do List built with React! 
-Users can add, edit, delete, and mark tasks as completed. Users can mark the type of task and the Due date. Tasks are stored locally and persist after refresh.
+Добавил в [список дел на React](https://github.com/Jadec15/react-todo-app) поиск по части названия. Например, по слову «заказ» нашлись три задачи из шести. Две еще в работе, одну уже выполнили. Ее видно, даже если до поиска раздел выполненных задач был свернут.
 
----
+Сложнее всего было сохранить правильную связь между строкой и задачей. После поиска пятая задача может оказаться первой на экране. Если удалить ее по номеру строки, пропадет другая запись. Поэтому кнопки теперь работают с самой задачей. Проверил это на двух задачах с одинаковым названием и разными сроками.
 
-# Features
-- Add tasks with type and due dates
-- Mark tasks as completed
-- Undo completed tasks
-- Edit existing tasks
-- Delete tasks
-- Data is saved using `localStorage` (persists after refresh)
+При первом запуске в режиме разработки список очищался после обновления страницы. Исправил порядок загрузки данных. Теперь обе группы задач сохраняются, а строка поиска после обновления остается пустой.
 
----
+## Как проверить
 
-# Installation & Setup
+1. Добавьте «Проверить заказ», «Купить билеты» и «Уточнить адрес заказа».
+2. Отметьте третью задачу выполненной. Оставьте раздел выполненных свернутым.
+3. Введите `ЗАКАЗ` в строку поиска. Появятся первая и третья задачи, а счетчик покажет 2 из 3.
+4. Замените запрос на `бассейн`. Появится сообщение «Ничего не найдено».
+5. Нажмите «Сбросить поиск». В списке снова две активные задачи, а третья осталась в свернутом разделе. Обновите страницу и раскройте его.
 
-# 1️ Clone the Repository
-git clone https://github.com/jadec15/react-todo-app.git
-cd react-todo-app
+## Снимки экрана
 
-# 2️ Install Dependencies
-Install Node.js if you don't already have it installed. Then run the command:
-npm install
+В этом примере шесть задач. Для первого снимка раздел выполненных открыт.
 
-# 3️ Start the Development Server
+![Общий список из четырех активных и двух выполненных задач](docs/all-tasks.png)
+
+Перед поиском я свернул выполненные задачи. Совпадения из обоих списков появились сразу при вводе.
+
+![По слову заказ найдены две активные и одна выполненная задача](docs/task-search.png)
+
+## Материалы OpenSpec
+
+Открыл исходный проект в GigaIDE и запустил его локально. До правок кода [сохранил план в отдельном коммите](https://github.com/1chernyshev/react-todo-openspec/commit/f520b854844fba0ab6b266b8b86985099bd10a71). Для реализации и проверки использовал Codex.
+
+- [Что меняется и зачем](openspec/changes/archive/2026-12-30-add-task-search/proposal.md)
+- [Требования и примеры поведения](openspec/specs/task-search/spec.md)
+- [Как устроен поиск](openspec/changes/archive/2026-12-30-add-task-search/design.md)
+- [Выполненные задачи](openspec/changes/archive/2026-12-30-add-task-search/tasks.md)
+- [Браузерные тесты](tests/search.spec.js)
+
+## Локальный запуск
+
+Проверено на Node.js 22.22.3. Из корня проекта выполните команды и откройте адрес из терминала.
+
+```sh
+npm ci
 npm run dev
-The app will open in your browser at http://localhost:5173/.
+```
 
-# Built With
-React (Vite)
-JavaScript (ES6+)
-CSS (Custom Styling)
-LocalStorage API (for saving tasks)
+Данные хранятся в браузере. При первом запуске список пустой. Для проверки достаточно добавить несколько своих задач.
 
-# How to Use
-Enter a task in the input box and click "Add Task".
-Set a category and due date if needed.
-Click ✅ to mark a task as completed.
-Click ❌ to delete a task.
-Click ✏️ to edit a task.
-Click "Show Completed Tasks ⬇️" to view completed tasks.
-Refresh the page and tasks remain saved
+## Автоматические проверки
 
-# Customization
-Want to modify the project for yourself? Here’s where you can make changes:
+Для браузерных тестов нужен Chromium. Команду установки можно пропустить, если нужная версия уже есть в Playwright.
 
-App.jsx → Main logic and UI.
-App.css → Styling.
-localStorage handling → Modify task persistence.
+```sh
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+```
 
-# Contributing
-This is a personal project, and contributions are not accepted at this time.
+Спецификацию можно проверить отдельно с помощью OpenSpec на Node.js 22.20 или новее.
 
-# License
-This project is open-source under the MIT License.
+```sh
+npx --yes @fission-ai/openspec@2.5.0 validate --all --strict
+```
 
-# Contact
-Have questions? Reach out via: mail: jadecabral96@gmail.com
-
-⭐ If you like this project, give it a star on GitHub! ⭐
+Исходный проект [Jadec15/react-todo-app](https://github.com/Jadec15/react-todo-app/tree/3c2ace67941ddfb9be0350cec13e968f981c1112) распространяется по лицензии MIT.
